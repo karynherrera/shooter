@@ -4,40 +4,48 @@ using UnityEngine.AI;
 public class Enemy : MonoBehaviour
 {
 
-    public NavMeshAgent agentEnemy;
-    public GameObject destino;
-    public GameObject destino2;
-    public Transform[] Destinos;
-    Transform destiny;
-    
-    public Transform playerUbication;
-    public float rango;
+    public NavMeshAgent agentEnemy; //migo
+    public Transform[] Destinos; //patrolAreas
+    public Transform playerUbication; // playerFound
+    public float rango; //detection
+    public int contador = 0;
+    public float distanciaDestinos;
 
     void Start()
     {
-        agentEnemy.destination = destino.transform.position;
+        
         playerUbication = FindAnyObjectByType<Player>().transform;
+        distanciaDestinos = Vector3.Distance(transform.position, Destinos[contador].position);
+        agentEnemy.destination = Destinos[contador].position;
     }
 
     void Update()
     {
-        float distanciaDestinos = Vector3.Distance(transform.position, destino.transform.position);
-        float distanciaPlayer = Vector3.Distance(transform.position, playerUbication.position);
+        
+        float distanciaPlayer = Vector3.Distance(transform.position, playerUbication.position); //playerDistance
 
         if (distanciaDestinos < 2)
         {
-             agentEnemy.destination = destino2.transform.position;
-            
+            agentEnemy.destination = Destinos[contador].position;
+           
         }
 
-        if (distanciaPlayer < rango)
+        if (distanciaPlayer <= rango)
         {
             agentEnemy.destination = playerUbication.position;
+           
 
         }
         else if (distanciaPlayer > rango + 3)
         {
-            agentEnemy.destination = destino2.transform.position;
+
+            if (!agentEnemy.pathPending && agentEnemy.remainingDistance < 0.5f)
+            {
+                contador = (contador + 1) % Destinos.Length;
+                agentEnemy.destination = Destinos[contador].position;
+                
+
+            }
         }
     }
 
