@@ -8,6 +8,7 @@ TagManager:
   - target
   - bulletGun
   - bulletShootGun
+  - Floor
   layers:
   - Default
   - TransparentFX

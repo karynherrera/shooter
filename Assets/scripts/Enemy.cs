@@ -8,8 +8,11 @@ public class Enemy : MonoBehaviour
     public Transform[] Destinos; //patrolAreas
     public Transform playerUbication; // playerFound
     public float rango; //detection
-    public int contador = 0;
-    public float distanciaDestinos;
+    public int contador = 0; //patrols
+    public float distanciaDestinos; //distanceDestiny
+
+    public AudioSource sonidoObjetoCallendo;
+    Vector3 direccionSonido;
 
     void Start()
     {
@@ -43,7 +46,6 @@ public class Enemy : MonoBehaviour
             {
                 contador = (contador + 1) % Destinos.Length;
                 agentEnemy.destination = Destinos[contador].position;
-                
 
             }
         }
@@ -53,5 +55,21 @@ public class Enemy : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(agentEnemy.transform.position, rango);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        Debug.Log(other.gameObject.name);
+        if (other.GetComponent<AudioSource>()!=null)
+
+        {
+            sonidoObjetoCallendo = other.GetComponent<AudioSource>();
+            if (sonidoObjetoCallendo.isPlaying)
+            {
+                Debug.Log("que es eso? ... un rival??? O_O");
+                direccionSonido = sonidoObjetoCallendo.transform.position;
+            }
+            
+        }
     }
 }
